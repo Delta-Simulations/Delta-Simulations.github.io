@@ -1,81 +1,34 @@
-import { useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 
-export const Home = () => {
-  const [pageWidth, setPageWidth] = useState(window.innerWidth)
-  const [, setPageHeight] = useState(window.innerHeight)
+const actionClass = 'inline-flex min-h-12 items-center justify-center rounded-lg border-2 bg-black px-3 py-2 text-center font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400'
+const secondaryActionClass = `${actionClass} border-slate-500 hover:border-slate-300 hover:bg-black/50`
 
-  useEffect(() => {
-    const handleResize = () => {
-      setPageWidth(window.innerWidth)
-      setPageHeight(window.innerHeight)
-    }
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
-
-  const flexDirectionClass = pageWidth < 950 ? 'flex-col' : 'flex-row'
-
-  const parentFlexDirectionClass = pageWidth < 801 ? 'flex-col' : 'flex-row'
-
-  const childChildFlexSpacingClass = pageWidth < 800 ? 'justify-center' : 'justify-around'
-
-  const navigate = useNavigate()
-
-  const openUrlInNewTab = (url: string) => {
-    window.open(url, '_blank')
-  }
-
-  return (
-    <div className="flex w-full h-5/6 items-center justify-center overflow-y-auto">
-      <div
-        className={`flex ${parentFlexDirectionClass} h-full w-2/3 gap-8 items-center ${childChildFlexSpacingClass} `}
-      >
-        <div className="text-6xl font-bold text-white text-left">Delta Simulations</div>
-        <div className="flex flex-col gap-4 justify-center items-center">
-          <div className="w-1/2 text-white text-center">
-            We are an open-source development community dedicated to creating high-fidelity aircraft for flight
-            simulation.
-          </div>
-          <div className={`flex ${flexDirectionClass} justify-center gap-4 items-center`}>
-            <button
-              className="p-[3px] relative"
-              onClick={() => {
-                openUrlInNewTab('https://github.com/Delta-Simulations')
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-800 rounded-lg" />
-              <div className="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
-                Download Now
-              </div>
-            </button>
-            <button
-              className="p-[3px] relative"
-              onClick={() => {
-                navigate('/about')
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-500 to-slate-400 rounded-lg" />
-              <div className="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
-                About Us
-              </div>
-            </button>
-          </div>
-          <button
-            className="p-[3px] relative w-1/2"
-            onClick={() => {
-              openUrlInNewTab('https://discord.gg/delta-simulations-843936830369431572')
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-500 to-slate-400 rounded-lg" />
-            <div className="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent text-center">
-              Learn More
-            </div>
-          </button>
-        </div>
+export const Home = () => (
+  <main className="mx-auto grid min-h-[83.333%] w-full max-w-6xl content-center items-center gap-6 px-4 py-10 text-center text-white sm:px-6 lg:grid-cols-2 lg:gap-10 lg:text-left">
+    <h1 className="text-4xl font-bold leading-tight sm:text-6xl">Delta Simulations</h1>
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4">
+      <p className="max-w-sm text-center">
+        We are an open-source development community dedicated to creating high-fidelity aircraft for flight simulation.
+      </p>
+      <div className="grid w-full max-w-sm grid-cols-2 gap-3">
+        <Link className={secondaryActionClass} to="/about">About Us</Link>
+        <a
+          className={secondaryActionClass}
+          href="https://discord.gg/delta-simulations-843936830369431572"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn More
+        </a>
+        <a
+          className={`${actionClass} col-span-2 border-orange-500 text-lg hover:bg-orange-950`}
+          href="https://github.com/Delta-Simulations"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download Now
+        </a>
       </div>
     </div>
-  )
-}
+  </main>
+)

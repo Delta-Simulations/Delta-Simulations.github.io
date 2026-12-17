@@ -1,51 +1,16 @@
-import { type FC } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 
-type T_NavButtonProps = {
+type NavButtonProps = {
   text: string
   to: string
 }
 
-export const NavButton: FC<T_NavButtonProps> = (props: T_NavButtonProps): JSX.Element => {
-  const navigate = useNavigate()
-  const location = useLocation()
+export const NavButton = ({ text, to }: NavButtonProps) => (
+  <NavLink to={to} end>{text}</NavLink>
+)
 
-  const isActive = location.pathname === props.to
-
-  const handleClick = () => {
-    navigate(props.to)
-  }
-
-  return (
-    <button
-      className={`text-lg p-4 w-24 text-white hover:text-yellow-500 transition-colors ease-in-out  ${
-        isActive ? 'font-bold' : 'font-normal'
-      }`}
-      onClick={handleClick}
-    >
-      {props.text}
-    </button>
-  )
-}
-
-type T_ExtButtonProps = {
-  text: string
-  to: string
-}
-
-export const ExtButton: FC<T_ExtButtonProps> = ({ text, to }): JSX.Element => {
-
-  const formattedUrl = to.startsWith('http://') || to.startsWith('https://') ? to : `https://${to}`
-
-  return (
-    <a
-      href={formattedUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-lg p-4 w-24 text-white hover:text-yellow-500 transition-colors ease-in-out font-normal"
-    >
-      {text}
-    </a>
-  )
-}
-
+export const ExtButton = ({ text, to, newTab }: NavButtonProps & { newTab?: boolean }) => (
+  <a href={to} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener noreferrer' : undefined}>
+    {text}
+  </a>
+)

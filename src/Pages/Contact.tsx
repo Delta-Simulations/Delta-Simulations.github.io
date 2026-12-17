@@ -1,39 +1,30 @@
-export const Contact = () => {
-  return (
-    <div className="flex flex-col items-center justify-start gap-20 p-5">
-      <div className="text-center">
-        <p className="w-full font-semibold text-white text-2xl mb-4"> {/* Larger email header */}
-        Submit an application to join the team or assist us as an SME
-        </p>
-        <button
-          className="p-[3px] relative"
-          onClick={() => {
-            window.open('https://forms.gle/7yb7KDQXphNtU13e9', '_blank')
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-800 rounded-lg" />
-          <div className="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
+const actionClass = 'inline-flex min-h-11 items-center self-start rounded-md border border-orange-500 px-4 py-2 font-semibold text-orange-300 hover:bg-orange-500/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400'
+
+export const Contact = () => (
+  <main className="mx-auto w-full max-w-6xl px-4 py-8 text-white sm:px-6 sm:py-12">
+    <div className="rounded-2xl border border-orange-500/25 bg-black/80 p-5 sm:p-8">
+      <h1 className="text-3xl font-semibold sm:text-4xl">Contact</h1>
+      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <section className="flex h-full flex-col gap-3 border-t border-white/20 pt-4">
+          <h2 className="text-xl font-semibold">Join the team</h2>
+          <p className="text-slate-300">Apply to join Delta Simulations or contribute as a subject matter expert.</p>
+          <a
+            className={`${actionClass} mt-auto`}
+            href="https://forms.gle/7yb7KDQXphNtU13e9"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Apply now
-          </div>
-        </button>
-      </div>
-      {/* Email Us Section */}
-      <div className="text-center">
-        <p className="w-full font-semibold text-white text-2xl mb-4"> {/* Larger email header */}
-          Prefer to contact us directly?
-        </p>
-        <button
-          className="p-[3px] relative"
-          onClick={() => {
-            window.open('mailto:inquiries@deltasimulations.ca', '_blank')
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-800 rounded-lg" />
-          <div className="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
-            Email Us
-          </div>
-        </button>
+          </a>
+        </section>
+        <section className="flex h-full flex-col gap-3 border-t border-white/20 pt-4">
+          <h2 className="text-xl font-semibold">General inquiries</h2>
+          <p className="break-words text-slate-300">inquiries@deltasimulations.ca</p>
+          <a className={`${actionClass} mt-auto`} href="mailto:inquiries@deltasimulations.ca">
+            Email us
+          </a>
+        </section>
       </div>
     </div>
-  )
-}
+  </main>
+)

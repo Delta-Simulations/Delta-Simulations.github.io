@@ -1,3 +1,110 @@
 .button-bar {
-  transition: all ease-in-out 0.2s;
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  width: 100%;
+  height: 16.6667%;
+  min-height: 4rem;
+  color: #fff;
+}
+
+.button-bar::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #0b0907 0%, #0b0907e8 42%, #0b090780 75%, #0b090700 100%);
+  opacity: 0.72;
+  transition: opacity 180ms ease;
+  content: '';
+}
+
+.button-bar-filled::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-bar::before {
+    transition: none;
+  }
+}
+
+.button-bar-inner {
+  position: relative;
+  display: flex;
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.button-bar-brand {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.button-bar-brand img {
+  width: clamp(2.75rem, 7vw, 5rem);
+  height: auto;
+}
+
+.button-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.button-bar-links a,
+.button-bar-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: clamp(0.65rem, 1.5vw, 1rem);
+  border-radius: 0.25rem;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.button-bar-links a:hover,
+.button-bar-links [aria-current='page'],
+.button-bar-toggle:hover {
+  color: #ff994f;
+  background: #ff994f14;
+}
+
+.button-bar :is(a, button):focus-visible {
+  outline: 2px solid #ff994f;
+  outline-offset: 3px;
+}
+
+.button-bar-toggle {
+  display: none;
+  border: 1px solid #ffffff40;
+}
+
+@media (max-width: 35rem) {
+  .button-bar {
+    height: 4rem;
+  }
+
+  .button-bar-toggle {
+    display: inline-flex;
+  }
+
+  .button-bar-links {
+    position: absolute;
+    inset: 100% -1rem auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 1rem 0.75rem;
+    border-bottom: 1px solid #ff994f40;
+    background: #15110e;
+  }
+
+  .button-bar-links[data-open='true'] {
+    display: flex;
+  }
 }

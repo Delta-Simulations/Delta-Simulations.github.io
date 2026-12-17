@@ -1,46 +1,57 @@
-import { type FC, useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import './buttonBar.scss'
 
-type T_ButtonBarProps = {
-  buttons: JSX.Element[]
-  logo: JSX.Element
-  className: string
+type ButtonBarProps = {
+  buttons: React.ReactNode
+  logo: React.ReactNode
   fillBg: boolean
 }
 
-export const ButtonBar: FC<T_ButtonBarProps> = ({ buttons, logo, className, fillBg }) => {
-  const navigate = useNavigate()
+export const ButtonBar = ({ buttons, logo, fillBg }: ButtonBarProps) => {
+  const { key } = useLocation()
+  const [isOpen, setIsOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
-  const [scrollPosition, setScrollPosition] = useState(window.screenY)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollPosition(window.screenY)
-      console.log(scrollPosition)
-    }
-    window.addEventListener('scroll', handleScroll)
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [scrollPosition])
-
-  const fillBgClass = fillBg ? 'bg-black/90 shadow-2xl shadow-yellow-500/10 ' : ''
+  useEffect(() => setIsOpen(false), [key])
 
   return (
-    <div className={`flex sticky top-0 left-0 items-center justify-center button-bar ${fillBgClass} w-screen   h-1/6`}>
-      <div className={`w-4/5  flex justify-between ${className}`}>
-        <div
-          className="flex items-center"
+    <header
+      className={`button-bar ${fillBg ? 'button-bar-filled' : ''}`}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          setIsOpen(false)
+          toggleRef.current?.focus()
+        }
+      }}
+    >
+      <div className="button-bar-inner">
+        <Link to="/" className="button-bar-brand" aria-label="Delta Simulations home">
+          {logo}
+        </Link>
+        <button
+          className="button-bar-toggle"
+          type="button"
+          ref={toggleRef}
+          aria-controls="site-navigation"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          Menu
+        </button>
+        <nav
+          id="site-navigation"
+          aria-label="Main navigation"
+          className="button-bar-links"
+          data-open={isOpen}
           onClick={() => {
-            navigate('/')
+            if (isOpen) toggleRef.current?.focus()
+            setIsOpen(false)
           }}
         >
-          {logo}
-        </div>
-        <div className="flex items-center w-1/5">{buttons}</div>
+          {buttons}
+        </nav>
       </div>
-    </div>
+    </header>
   )
 }

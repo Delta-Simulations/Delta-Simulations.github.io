@@ -186,7 +186,7 @@ export const About = () => {
         </div>
 
         {/* Aircraft Gallery Sections */}
-        <div className="h-fit bg-black/70 p-8 rounded-3xl border-2 border-yellow-500/20 flex flex-col gap-24">
+        <div className="h-fit bg-black/70 p-8 rounded-3xl border-2 border-yellow-500/20 flex flex-col gap-14 md:gap-20">
           <AircraftGallerySection
             title="C-17A Globemaster III"
             subtitle="In development since 2021"
@@ -219,6 +219,7 @@ export const About = () => {
               '/H601.png',
               '/H602.png',
               '/H603.png',
+              '/H604.png',
             ]}
           />
         </div>
